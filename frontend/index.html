@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>VagaLume | Oportunidades de emprego</title>
+        <link rel="stylesheet" href="styles/styles.css">
+        <script src="scripts/app.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <nav class="container navegacao" aria-label="Navegação principal">
+                <a class="logo" href="#inicio"><span class="luz">✦</span> Vaga<span>Lume</span></a>
+                <div class="links">
+                    <a class="botao primario" href="#vagas">Encontrar vagas</a>
+                    <a class="botao primario" href="#cadastro">Publicar vaga</a>
+                </div>
+            </nav>
+        </header>
+
+        <main id="inicio" class="container">
+            <!-- 03. APRESENTAÇÃO — título, texto e ilustração -->
+            <section class="hero">
+                <div>
+                    <span class="etiqueta">CONECTANDO TALENTOS</span>
+                    <h1>Sua próxima oportunidade<br> começa <em>aqui</em></h1>
+                    <p>Encontre novas oportunidades ou divulgue vagas para conectar sua empresa a novos talentos</p>
+                    <a href="#vagas" class="botao destaque">Explorar vagas</a>
+                </div>
+                <div class="ilustracao" aria-hidden="true">
+                    ✦<span>✧</span><small>✦</small>
+                </div>
+            </section>
+
+            <section id="vagas" class="secao">
+                <div class="titulo-secao">
+                    <div>
+                        <h2>Vagas disponíveis</h2>
+                        <p>Encontre a oportunidade ideal para você.</p>
+                    </div>
+                    <span class="contador" id="contador-vagas">2 vagas de exemplo</span>
+                </div>
+
+                <div class="filtros">
+                    <div class="campo pesquisa">
+                        <label for="pesquisa">Pesquisar vaga</label>
+                        <input type="search" id="pesquisa" placeholder="Cargo, empresa ou cidade">
+                    </div>
+                    <div class="campo">
+                        <label for="filtro-modalidade">Modalidade</label>
+                        <select id="filtro-modalidade">
+                            <option value="">Todas</option>
+                            <option>Presencial</option>
+                            <option>Remoto</option>
+                            <option>Híbrido</option>
+                        </select>
+                    </div>
+                    <button type="button" id="buscar-vagas" class="botao primario">Buscar vagas</button>
+                </div>
+
+                <div class="lista-vagas" id="lista-vagas">
+
+                    <article class="vaga" data-id="1">
+                        <div class="topo-vaga">
+                            <span class="empresa-icone">T</span><span class="tag">Remoto</span>
+                        </div>
+                        <h3>Desenvolvedor Front-end</h3>
+                        <p class="empresa">Tech Solutions · Exemplo</p>
+                        <p>Fortaleza, CE · CLT</p>
+                        <p>Desenvolvimento de interfaces web com HTML, CSS e JavaScript.</p>
+                        <div class="acoes">
+                            <button type="button" class="botao primario" data-acao="detalhes">Ver detalhes</button>
+                            <button type="button" class="botao secundario" data-acao="editar">Editar</button>
+                            <button type="button" class="botao excluir" data-acao="excluir">Excluir</button>
+                        </div>
+                    </article>
+
+                    <article class="vaga" data-id="2">
+                        <div class="topo-vaga">
+                            <span class="empresa-icone alternativa">C</span><span class="tag">Presencial</span>
+                        </div>
+                        <h3>Assistente Administrativo</h3>
+                        <p class="empresa">Conecta Serviços · Exemplo</p>
+                        <p>Maranguape, CE · CLT</p>
+                        <p>Organização de documentos, atendimento e apoio administrativo.</p>
+                        <div class="acoes">
+                            <button type="button" class="botao primario" data-acao="detalhes">Ver detalhes</button>
+                            <button type="button" class="botao secundario" data-acao="editar">Editar</button>
+                            <button type="button" class="botao excluir" data-acao="excluir">Excluir</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="cadastro" class="secao cadastro">
+                <h2 id="titulo-formulario">Publicar uma vaga</h2>
+                <p>Preencha as informações da oportunidade.</p>
+                <form id="form-vaga">
+                    <input type="hidden" id="vaga-id" name="id">
+                    <div class="grade-form">
+                        <div class="campo">
+                            <label for="titulo">Título da vaga</label>
+                            <input id="titulo" name="titulo" placeholder="Ex: Desenvolvedor Web" required>
+                        </div>
+                        <div class="campo">
+                            <label for="empresa">Empresa</label>
+                            <input id="empresa" name="empresa" placeholder="Nome da empresa" required>
+                        </div>
+                        <div class="campo">
+                            <label for="localizacao">Localização</label>
+                            <input id="localizacao" name="localizacao" placeholder="Cidade, UF" required>
+                        </div>
+                        <div class="campo">
+                            <label for="modalidade">Modalidade</label>
+                            <select id="modalidade" name="modalidade" required>
+                                <option value="">Selecione</option>
+                                <option>Presencial</option>
+                                <option>Remoto</option>
+                                <option>Híbrido</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="tipo">Tipo de contratação</label>
+                            <select id="tipo" name="tipo" required>
+                                <option value="">Selecione</option>
+                                <option>CLT</option>
+                                <option>PJ</option>
+                                <option>Estágio</option>
+                                <option>Jovem Aprendiz</option>
+                                <option>Temporário</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="salario">Salário (opcional)</label>
+                            <input id="salario" name="salario" placeholder="Ex: R$ 2.000 ou a combinar">
+                        </div>
+                        <div class="campo largura-total">
+                            <label for="descricao">Descrição da vaga</label>
+                            <textarea id="descricao" name="descricao" rows="4" placeholder="Descreva as atividades e requisitos..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="acoes">
+                        <button class="botao primario" type="submit">Salvar vaga</button>
+                        <button class="botao secundario" type="reset">Limpar</button>
+                    </div>
+                    <p id="mensagem" role="status"></p>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container rodape">
+                <a class="logo" href="#inicio"><span class="luz">✦</span> Vaga<span>Lume</span></a>
+                <p>Projeto acadêmico - Desenvolvimento Web 2 - IFCE Maranguape</p>
+            </div>
+        </footer>
+    </body>
+</html>
+
+
