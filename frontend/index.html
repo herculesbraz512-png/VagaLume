@@ -1,161 +1,184 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>VagaLume | Oportunidades de emprego</title>
-        <link rel="stylesheet" href="styles/styles.css">
-        <script src="scripts/app.js" defer></script>
-    </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VagaLume | Oportunidades de emprego</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+  <script src="scripts/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="container navegacao" aria-label="Navegação principal">
+      <a class="logo" href="#inicio"><span class="luz">✦</span> Vaga<span>Lume</span></a>
+      <div class="links">
+        <a class="botao primario" href="#vagas">Encontrar vagas</a>
+        <a class="botao primario" href="#cadastro">Publicar vaga</a>
+        <div id="painel-usuario" class="oculto">
+          <span id="info-usuario"></span>
+          <button id="btn-logout" type="button" class="botao secundario">Sair</button>
+        </div>
+      </div>
+    </nav>
+  </header>
 
-    <body>
-        <header>
-            <nav class="container navegacao" aria-label="Navegação principal">
-                <a class="logo" href="#inicio"><span class="luz">✦</span> Vaga<span>Lume</span></a>
-                <div class="links">
-                    <a class="botao primario" href="#vagas">Encontrar vagas</a>
-                    <a class="botao primario" href="#cadastro">Publicar vaga</a>
-                </div>
-            </nav>
-        </header>
+  <main id="inicio" class="container">
+    <p id="mensagem-alerta" class="alerta oculto" role="status"></p>
 
-        <main id="inicio" class="container">
-            <!-- 03. APRESENTAÇÃO — título, texto e ilustração -->
-            <section class="hero">
-                <div>
-                    <span class="etiqueta">CONECTANDO TALENTOS</span>
-                    <h1>Sua próxima oportunidade<br> começa <em>aqui</em></h1>
-                    <p>Encontre novas oportunidades ou divulgue vagas para conectar sua empresa a novos talentos</p>
-                    <a href="#vagas" class="botao destaque">Explorar vagas</a>
-                </div>
-                <div class="ilustracao" aria-hidden="true">
-                    ✦<span>✧</span><small>✦</small>
-                </div>
-            </section>
+    <section class="hero">
+      <div>
+        <span class="etiqueta">CONECTANDO TALENTOS</span>
+        <h1>Sua próxima oportunidade<br /> começa <em>aqui</em></h1>
+        <p>Encontre novas oportunidades ou divulgue vagas para conectar sua empresa a novos talentos</p>
+        <a href="#vagas" class="botao destaque">Explorar vagas</a>
+      </div>
+      <div class="ilustracao" aria-hidden="true">
+        ✦<span>✧</span><small>✦</small>
+      </div>
+    </section>
 
-            <section id="vagas" class="secao">
-                <div class="titulo-secao">
-                    <div>
-                        <h2>Vagas disponíveis</h2>
-                        <p>Encontre a oportunidade ideal para você.</p>
-                    </div>
-                    <span class="contador" id="contador-vagas">2 vagas de exemplo</span>
-                </div>
+    <!-- Autenticação -->
+    <section id="secao-auth" class="secao grid-auth">
+      <form id="form-login" class="card">
+        <h2>Entrar</h2>
+        <div class="campo">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" placeholder="E-mail" required />
+        </div>
+        <div class="campo">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" placeholder="Senha" required />
+        </div>
+        <button type="submit" class="botao primario">Entrar</button>
+      </form>
 
-                <div class="filtros">
-                    <div class="campo pesquisa">
-                        <label for="pesquisa">Pesquisar vaga</label>
-                        <input type="search" id="pesquisa" placeholder="Cargo, empresa ou cidade">
-                    </div>
-                    <div class="campo">
-                        <label for="filtro-modalidade">Modalidade</label>
-                        <select id="filtro-modalidade">
-                            <option value="">Todas</option>
-                            <option>Presencial</option>
-                            <option>Remoto</option>
-                            <option>Híbrido</option>
-                        </select>
-                    </div>
-                    <button type="button" id="buscar-vagas" class="botao primario">Buscar vagas</button>
-                </div>
+      <form id="form-register" class="card">
+        <h2>Criar conta</h2>
+        <div class="campo">
+          <label for="reg-papel">Perfil</label>
+          <select id="reg-papel">
+            <option value="candidato">Sou Candidato(a)</option>
+            <option value="empresa">Sou Empresa</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="reg-nome">Nome ou empresa</label>
+          <input type="text" id="reg-nome" placeholder="Seu nome ou nome da empresa" required />
+        </div>
+        <div class="campo">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" placeholder="E-mail" required />
+        </div>
+        <div class="campo">
+          <label for="reg-senha">Senha</label>
+          <input type="password" id="reg-senha" placeholder="Senha (mín. 6 caracteres)" minlength="6" required />
+        </div>
+        <div class="campo">
+          <label for="reg-area">Área de atuação</label>
+          <input type="text" id="reg-area" placeholder="Ex: Tecnologia" />
+        </div>
+        <button type="submit" class="botao primario">Cadastrar</button>
+      </form>
+    </section>
 
-                <div class="lista-vagas" id="lista-vagas">
+    <!-- Candidaturas -->
+    <section id="secao-candidaturas" class="secao card oculto">
+      <h2 id="titulo-candidaturas">Minhas candidaturas</h2>
+      <ul id="lista-candidaturas" class="lista-vagas"></ul>
+    </section>
 
-                    <article class="vaga" data-id="1">
-                        <div class="topo-vaga">
-                            <span class="empresa-icone">T</span><span class="tag">Remoto</span>
-                        </div>
-                        <h3>Desenvolvedor Front-end</h3>
-                        <p class="empresa">Tech Solutions · Exemplo</p>
-                        <p>Fortaleza, CE · CLT</p>
-                        <p>Desenvolvimento de interfaces web com HTML, CSS e JavaScript.</p>
-                        <div class="acoes">
-                            <button type="button" class="botao primario" data-acao="detalhes">Ver detalhes</button>
-                            <button type="button" class="botao secundario" data-acao="editar">Editar</button>
-                            <button type="button" class="botao excluir" data-acao="excluir">Excluir</button>
-                        </div>
-                    </article>
+    <!-- Listagem e filtros -->
+    <section id="vagas" class="secao">
+      <div class="titulo-secao">
+        <div>
+          <h2>Vagas disponíveis</h2>
+          <p>Encontre a oportunidade ideal para você.</p>
+        </div>
+        <span class="contador" id="contador-vagas">A carregar vagas...</span>
+      </div>
 
-                    <article class="vaga" data-id="2">
-                        <div class="topo-vaga">
-                            <span class="empresa-icone alternativa">C</span><span class="tag">Presencial</span>
-                        </div>
-                        <h3>Assistente Administrativo</h3>
-                        <p class="empresa">Conecta Serviços · Exemplo</p>
-                        <p>Maranguape, CE · CLT</p>
-                        <p>Organização de documentos, atendimento e apoio administrativo.</p>
-                        <div class="acoes">
-                            <button type="button" class="botao primario" data-acao="detalhes">Ver detalhes</button>
-                            <button type="button" class="botao secundario" data-acao="editar">Editar</button>
-                            <button type="button" class="botao excluir" data-acao="excluir">Excluir</button>
-                        </div>
-                    </article>
-                </div>
-            </section>
+      <div class="filtros">
+        <div class="campo pesquisa">
+          <label for="pesquisa">Pesquisar vaga</label>
+          <input type="search" id="pesquisa" placeholder="Cargo, empresa ou cidade" />
+        </div>
+        <div class="campo">
+          <label for="filtro-area">Área</label>
+          <input type="text" id="filtro-area" placeholder="Ex: Tecnologia" />
+        </div>
+        <div class="campo">
+          <label for="filtro-modalidade">Modalidade</label>
+          <select id="filtro-modalidade">
+            <option value="">Todas</option>
+            <option value="presencial">Presencial</option>
+            <option value="remoto">Remoto</option>
+            <option value="hibrido">Híbrido</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-salario">Salário mínimo</label>
+          <input type="number" id="filtro-salario" min="0" step="0.01" placeholder="Ex: 2000" />
+        </div>
+        <button type="button" id="btn-filtrar" class="botao primario">Buscar vagas</button>
+      </div>
 
-            <section id="cadastro" class="secao cadastro">
-                <h2 id="titulo-formulario">Publicar uma vaga</h2>
-                <p>Preencha as informações da oportunidade.</p>
-                <form id="form-vaga">
-                    <input type="hidden" id="vaga-id" name="id">
-                    <div class="grade-form">
-                        <div class="campo">
-                            <label for="titulo">Título da vaga</label>
-                            <input id="titulo" name="titulo" placeholder="Ex: Desenvolvedor Web" required>
-                        </div>
-                        <div class="campo">
-                            <label for="empresa">Empresa</label>
-                            <input id="empresa" name="empresa" placeholder="Nome da empresa" required>
-                        </div>
-                        <div class="campo">
-                            <label for="localizacao">Localização</label>
-                            <input id="localizacao" name="localizacao" placeholder="Cidade, UF" required>
-                        </div>
-                        <div class="campo">
-                            <label for="modalidade">Modalidade</label>
-                            <select id="modalidade" name="modalidade" required>
-                                <option value="">Selecione</option>
-                                <option>Presencial</option>
-                                <option>Remoto</option>
-                                <option>Híbrido</option>
-                            </select>
-                        </div>
-                        <div class="campo">
-                            <label for="tipo">Tipo de contratação</label>
-                            <select id="tipo" name="tipo" required>
-                                <option value="">Selecione</option>
-                                <option>CLT</option>
-                                <option>PJ</option>
-                                <option>Estágio</option>
-                                <option>Jovem Aprendiz</option>
-                                <option>Temporário</option>
-                            </select>
-                        </div>
-                        <div class="campo">
-                            <label for="salario">Salário (opcional)</label>
-                            <input id="salario" name="salario" placeholder="Ex: R$ 2.000 ou a combinar">
-                        </div>
-                        <div class="campo largura-total">
-                            <label for="descricao">Descrição da vaga</label>
-                            <textarea id="descricao" name="descricao" rows="4" placeholder="Descreva as atividades e requisitos..." required></textarea>
-                        </div>
-                    </div>
-                    <div class="acoes">
-                        <button class="botao primario" type="submit">Salvar vaga</button>
-                        <button class="botao secundario" type="reset">Limpar</button>
-                    </div>
-                    <p id="mensagem" role="status"></p>
-                </form>
-            </section>
-        </main>
+      <ul id="lista-vagas" class="lista-vagas"></ul>
+    </section>
 
-        <footer>
-            <div class="container rodape">
-                <a class="logo" href="#inicio"><span class="luz">✦</span> Vaga<span>Lume</span></a>
-                <p>Projeto acadêmico - Desenvolvimento Web 2 - IFCE Maranguape</p>
-            </div>
-        </footer>
-    </body>
+    <!-- Formulário de vagas (Empresa / Admin) -->
+    <section id="secao-form-vaga" class="secao cadastro oculto">
+      <h2 id="titulo-form-vaga">Publicar uma vaga</h2>
+      <p>Preencha as informações da oportunidade.</p>
+      <form id="form-vaga">
+        <input type="hidden" id="vaga-id" name="id" />
+        <div class="grade-form">
+          <div class="campo">
+            <label for="vaga-titulo">Título da vaga</label>
+            <input id="vaga-titulo" name="titulo" placeholder="Ex: Desenvolvedor Web" required />
+          </div>
+          <div class="campo">
+            <label for="vaga-area">Área</label>
+            <input id="vaga-area" name="area" placeholder="Ex: Tecnologia" required />
+          </div>
+          <div class="campo">
+            <label for="vaga-empresa">Empresa</label>
+            <select id="vaga-empresa" name="empresa_id" required></select>
+          </div>
+          <div class="campo">
+            <label for="vaga-modalidade">Modalidade</label>
+            <select id="vaga-modalidade" name="modalidade" required>
+              <option value="remoto">Remoto</option>
+              <option value="hibrido">Híbrido</option>
+              <option value="presencial">Presencial</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="vaga-salario">Salário (R$)</label>
+            <input id="vaga-salario" name="salario" type="number" min="0" step="0.01" placeholder="Ex: 2800.00" required />
+          </div>
+          <div class="campo">
+            <label for="vaga-status">Status</label>
+            <select id="vaga-status" name="status">
+              <option value="aberta">Aberta</option>
+              <option value="encerrada">Encerrada</option>
+            </select>
+          </div>
+        </div>
+        <div class="acoes">
+          <button class="botao primario" type="submit">Salvar vaga</button>
+          <button class="botao secundario oculto" type="button" id="btn-cancelar-edicao">Cancelar</button>
+          <button class="botao secundario" type="reset">Limpar</button>
+        </div>
+        <p id="mensagem" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container rodape">
+      <a class="logo" href="#inicio"><span class="luz">✦</span> Vaga<span>Lume</span></a>
+      <p>Projeto acadêmico - Desenvolvimento Web 2 - IFCE Maranguape</p>
+    </div>
+  </footer>
+</body>
 </html>
-
-
